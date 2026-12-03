@@ -8,7 +8,7 @@ from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
-from flask import Flask, jsonify, send_from_directory, session
+from flask import Flask, jsonify, redirect, session
 
 PORT = int(os.getenv("PORT", "8765"))
 from zoneinfo import ZoneInfo
@@ -3360,7 +3360,10 @@ def visitor_count():
     })
 
 @app.get("/")
-def home(): return send_from_directory(APP_DIR,"index.html")
+def home():
+    response = redirect("https://the-constant-live-dashboard.patrelli.chatgpt.site/", code=302)
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 @app.get("/api/state")
 def api_state():
